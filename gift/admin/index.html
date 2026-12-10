@@ -13,12 +13,12 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{pa
 </style></head><body><div class="w"><h1>🎁 المشاركون</h1>
 <div id="lock"><input id="pw" type="password" placeholder="كلمة السر" autocomplete="off"><div class="m" id="m"></div><button id="go">دخول</button></div>
 <div id="app" style="display:none">
-<div id="vMain"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="display:none"></p><button id="rf">تحديث</button><small id="st"></small></div>
+<div id="vMain"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="display:none"></p><button id="rf">تحديث</button><small id="st"></small><div style="overflow-x:auto"><table id="tb"></table></div></div>
 <div id="vList" style="display:none"><button id="bk" class="back">→ رجوع للمشتركين</button><div id="ttl"></div><div id="nl"></div></div>
 </div>
 </div>
 <script>
-const B={"s": "tkePPd2I05X7mybxc6lFuQ==", "c": "/ML0SZlnJBzJSj/WcvUyzooVG2072+65Y9nHWltzw1mmzWeUqF96xYBrJ2RDHDVZ6K8kL98TdPN6PU9BSQ4=", "t": "V61yToXxNp0zvMcXl+CTr29TDkohMsKmVauK7sHdWG4="},$=s=>document.querySelector(s),te=new TextEncoder();
+const B={"s": "+uWLE9l2RAp3s+3/4sOoNg==", "c": "dj3/uWe3RU63LfOWR5LEiE/y5+bNLEKRqy7aAh+wdQ36diiY7di2mtVRzRB9cvrmhyubb9bXD7aHkWVNlRI=", "t": "XfMgehweGSd7/oUlDrwS6jruEAXsF8oMPieqm7FNBMc="},$=s=>document.querySelector(s),te=new TextEncoder();
 const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let CF=null;
@@ -46,7 +46,8 @@ const LBL=['سجّلوا','أنهوا الأسئلة','وصلوا للإرسال
 function draw(){
   const box=$('#cn');box.innerHTML='<div data-r="-1">دخلوا الرابط<b>'+toAr(OPEN)+'</b></div>'+CN.map((n,i)=>'<div data-r="'+(i+1)+'">'+LBL[i]+'<b>'+toAr(n)+'</b></div>').join('');
   const listing=FILT!==null;$('#vMain').style.display=listing?'none':'block';$('#vList').style.display=listing?'block':'none';
-  if(!listing)return;
+  if(!listing){const tb=$('#tb');tb.innerHTML='<tr><th>الاسم</th><th>المرحلة</th><th>الوقت</th></tr>';
+    LL.forEach(p=>{const r=tb.insertRow();[p.n,stTxt(p),new Date(p.t*1000).toLocaleString('ar-EG',{weekday:'short',hour:'2-digit',minute:'2-digit'})].forEach(v=>{r.insertCell().textContent=v})});return}
   const show=FILT<1?LL:LL.filter(p=>(RK[p.s]||0)>=FILT);
   $('#ttl').textContent=(FILT<1?'كل المسجّلين':LBL[FILT-1])+' '+toAr(show.length);
   const nl=$('#nl');nl.innerHTML='';
