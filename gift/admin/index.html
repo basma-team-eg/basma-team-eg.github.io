@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{pa
 <div id="app" style="display:none"><div class="cnts" id="cn"></div><p id="sm" style="line-height:1.9;font-size:15px"></p><button id="rf">تحديث</button><small id="st"></small><div style="overflow-x:auto"><table id="tb"></table></div></div>
 </div>
 <script>
-const B={"s": "QapNdpgivetCakslIjjsjg==", "c": "Qz9sJQHEi+Laqnz9rgB10LECPeJaQ6lcL9EsTQaaU6DED4+mCmAfOSUgq1ftWP+Wi6LY/iCm7JUYZGvOml0=", "t": "3KxlQQZpwdymNtl9IC36zK9gWuVAILJs/cs/9dDFn+Q="},$=s=>document.querySelector(s),te=new TextEncoder();
+const B={"s": "mn1U0IhJGvx7qB8QRtDDgQ==", "c": "w7NDyS+CmSkhfcCxn26uxT2c7Xpfcykn23aBC9RxmiSa7wlNpNgnz4oETuCpNSJuehNw1VhoJV7FO9VW6jk=", "t": "JMPgnwLoct4v5uVWWLmzPECuliuYThkLJBS+MuSKxBM="},$=s=>document.querySelector(s),te=new TextEncoder();
 const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let CF=null;
@@ -37,12 +37,12 @@ $('#go').onclick=async()=>{$('#m').textContent='';
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 const ST={reg:'سجّل اسمه فقط',quiz:'أنهى الأسئلة ولم يبدأ الإرسال',send:'توقّف عند إرسال البوستر',shared:'أكمل الإرسال ولم يفتح الهدية',gift:'أنهى كل شيء ✓'},RK={reg:1,quiz:2,send:3,shared:4,gift:5};
 const stTxt=p=>p.s==='send'?'يُرسل البوستر ('+toAr(p.p||0)+') ولم يُكمل':(ST[p.s]||p.s);
-function hist(){try{return JSON.parse(localStorage.getItem('gl')||'{}')}catch(e){return {}}}
+function hist(){try{return JSON.parse(localStorage.getItem('gl'+(CF?CF.topic:''))||'{}')}catch(e){return {}}}
 async function refresh(){
   $('#st').textContent='جاري التحديث...';let log=hist(),ok=true;
   try{const r=await fetch(CF.ntfy+'/'+CF.topic+'/json?poll=1&since=all');const txt=await r.text();
     txt.split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event!=='message')return;const d=JSON.parse(m.message);if(d&&(d.n||d.v))log[m.id]={t:m.time,n:String(d.n||''),s:d.s||'reg',c:d.c||'',p:d.p||0,v:d.v||''}}catch(e){}});
-    try{localStorage.setItem('gl',JSON.stringify(log))}catch(e){}}catch(e){ok=false}
+    try{localStorage.setItem('gl'+CF.topic,JSON.stringify(log))}catch(e){}}catch(e){ok=false}
   const P={},V=new Set();Object.values(log).sort((a,b)=>a.t-b.t).forEach(v=>{if(v.v)V.add(v.v);if(!v.n)return;const e=P[v.n]||(P[v.n]={n:v.n,s:'reg',t:v.t,c:'',p:0});if((RK[v.s]||0)>=(RK[e.s]||0))e.s=v.s;e.t=v.t;e.p=Math.max(e.p,v.p||0);if(v.c)e.c=v.c});
   const L=Object.values(P).sort((a,b)=>b.t-a.t),cnt=r=>L.filter(p=>(RK[p.s]||0)>=r).length,open=Math.max(V.size,L.length);
   $('#cn').innerHTML='<div>دخلوا الرابط<b>'+toAr(open)+'</b></div><div>سجّلوا<b>'+toAr(cnt(1))+'</b></div><div>أنهوا الأسئلة<b>'+toAr(cnt(2))+'</b></div><div>وصلوا للإرسال<b>'+toAr(cnt(3))+'</b></div><div>أكملوا الإرسال<b>'+toAr(cnt(4))+'</b></div><div>فتحوا الهدية<b>'+toAr(cnt(5))+'</b></div>';
