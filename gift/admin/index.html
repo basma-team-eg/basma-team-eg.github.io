@@ -9,13 +9,16 @@ button{font-family:inherit;font-size:18px;border:0;border-radius:14px;padding:13
 .cnts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cnts div{user-select:none;-webkit-user-select:none;cursor:pointer;border:2px solid transparent;background:rgba(92,225,200,.13);border-radius:14px;padding:10px;text-align:center;font-size:15px}.cnts b{display:block;color:#f4d58d;font-size:26px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}th{color:#9bb5b6;font-weight:600}
 .m{color:#ff9a9a;min-height:24px;text-align:center}small{color:#9bb5b6}
-.cnts div.on{border-color:#f4d58d}.hint{color:#9bb5b6;font-size:13px;text-align:center;margin:0 0 8px}#ttl{color:#5ce1c8;margin:14px 0 4px;font-weight:700}
+.cnts div.on{border-color:#f4d58d}.hint{color:#9bb5b6;font-size:13px;text-align:center;margin:0 0 8px}#ttl{color:#f4d58d;margin:6px 0 12px;font-weight:800;font-size:22px}.back{background:rgba(255,255,255,.1);color:#f4f7f6;margin:0 0 10px}.nr{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.1)}.nr i{font-style:normal;color:#5ce1c8;min-width:30px;text-align:center;font-weight:700}.nr b{display:block;font-size:18px}.nr small{display:block}
 </style></head><body><div class="w"><h1>🎁 المشاركون</h1>
 <div id="lock"><input id="pw" type="password" placeholder="كلمة السر" autocomplete="off"><div class="m" id="m"></div><button id="go">دخول</button></div>
-<div id="app" style="display:none"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="display:none"></p><button id="rf">تحديث</button><small id="st"></small><div id="ttl"></div><div style="overflow-x:auto"><table id="tb"></table></div></div>
+<div id="app" style="display:none">
+<div id="vMain"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="display:none"></p><button id="rf">تحديث</button><small id="st"></small></div>
+<div id="vList" style="display:none"><button id="bk" class="back">→ رجوع للمشتركين</button><div id="ttl"></div><div id="nl"></div></div>
+</div>
 </div>
 <script>
-const B={"s": "KQsvtyH604p01aauAzX5zw==", "c": "2HKr0j/m5rfDg17b3DAXVMzbPOuxEm5bYlyqMStA05qOrtFsGhW1bxxRTZyF6lTVphfTfQubQ3xRLIAVTtM=", "t": "gBUGdpexvuCV40DWHH7JU/8xhBrDPEkiNjOlaKw9yFk="},$=s=>document.querySelector(s),te=new TextEncoder();
+const B={"s": "tkePPd2I05X7mybxc6lFuQ==", "c": "/ML0SZlnJBzJSj/WcvUyzooVG2072+65Y9nHWltzw1mmzWeUqF96xYBrJ2RDHDVZ6K8kL98TdPN6PU9BSQ4=", "t": "V61yToXxNp0zvMcXl+CTr29TDkohMsKmVauK7sHdWG4="},$=s=>document.querySelector(s),te=new TextEncoder();
 const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let CF=null;
@@ -38,15 +41,22 @@ $('#go').onclick=async()=>{$('#m').textContent='';
 $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
 const ST={reg:'سجّل اسمه فقط',quiz:'أنهى الأسئلة ولم يبدأ الإرسال',send:'توقّف عند إرسال البوستر',shared:'أكمل الإرسال ولم يفتح الهدية',gift:'أنهى كل شيء ✓'},RK={reg:1,quiz:2,send:3,shared:4,gift:5};
 const stTxt=p=>p.s==='send'?'يُرسل البوستر ('+toAr(p.p||0)+') ولم يُكمل':(ST[p.s]||p.s);
-let LL=[],OPEN=0,CN=[0,0,0,0,0],FILT=-1;
+let LL=[],OPEN=0,CN=[0,0,0,0,0],FILT=null;
 const LBL=['سجّلوا','أنهوا الأسئلة','وصلوا للإرسال','أكملوا الإرسال','فتحوا الهدية'];
 function draw(){
-  const box=$('#cn');box.innerHTML='<div data-r="-1" class="'+(FILT===-1?'on':'')+'">دخلوا الرابط<b>'+toAr(OPEN)+'</b></div>'+CN.map((n,i)=>'<div data-r="'+(i+1)+'" class="'+(FILT===i+1?'on':'')+'">'+LBL[i]+'<b>'+toAr(n)+'</b></div>').join('');
+  const box=$('#cn');box.innerHTML='<div data-r="-1">دخلوا الرابط<b>'+toAr(OPEN)+'</b></div>'+CN.map((n,i)=>'<div data-r="'+(i+1)+'">'+LBL[i]+'<b>'+toAr(n)+'</b></div>').join('');
+  const listing=FILT!==null;$('#vMain').style.display=listing?'none':'block';$('#vList').style.display=listing?'block':'none';
+  if(!listing)return;
   const show=FILT<1?LL:LL.filter(p=>(RK[p.s]||0)>=FILT);
-  $('#ttl').textContent=FILT<1?'كل المسجّلين ('+toAr(LL.length)+')':LBL[FILT-1]+' ('+toAr(show.length)+')';
-  const tb=$('#tb');tb.innerHTML='<tr><th>الاسم</th><th>المرحلة</th><th>الوقت</th></tr>';
-  show.forEach(p=>{const r=tb.insertRow();[p.n,stTxt(p),new Date(p.t*1000).toLocaleString('ar-EG',{weekday:'short',hour:'2-digit',minute:'2-digit'})].forEach(v=>{r.insertCell().textContent=v})})}
-$('#cn').addEventListener('click',e=>{const d=e.target.closest('div[data-r]');if(!d)return;FILT=+d.dataset.r;draw();$('#ttl').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#ttl').textContent=(FILT<1?'كل المسجّلين':LBL[FILT-1])+' '+toAr(show.length);
+  const nl=$('#nl');nl.innerHTML='';
+  show.forEach((p,k)=>{const d=document.createElement('div');d.className='nr';
+    const n=document.createElement('i');n.textContent=toAr(k+1);const w=document.createElement('div');
+    const b=document.createElement('b');b.textContent=p.n;const sm=document.createElement('small');
+    sm.textContent=stTxt(p)+' · '+new Date(p.t*1000).toLocaleString('ar-EG',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+    w.appendChild(b);w.appendChild(sm);d.appendChild(n);d.appendChild(w);nl.appendChild(d)})}
+$('#cn').addEventListener('click',e=>{const d=e.target.closest('div[data-r]');if(!d)return;FILT=+d.dataset.r;draw();window.scrollTo(0,0)});
+$('#bk').onclick=()=>{FILT=null;draw();window.scrollTo(0,0)};
 function hist(){try{return JSON.parse(localStorage.getItem('gl'+(CF?CF.topic:''))||'{}')}catch(e){return {}}}
 async function refresh(){
   $('#st').textContent='جاري التحديث...';let log=hist(),ok=true;
