@@ -6,16 +6,16 @@
 .w{max-width:560px;margin:0 auto}h1{color:#f4d58d;font-size:24px;margin:6px 0 14px}
 input{width:100%;padding:14px;font-size:20px;text-align:center;border-radius:14px;border:1px solid rgba(92,225,200,.35);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
 button{font-family:inherit;font-size:18px;border:0;border-radius:14px;padding:13px 20px;margin-top:10px;width:100%;cursor:pointer;color:#06222a;background:linear-gradient(120deg,#7fdcc3,#f1d68f);font-weight:700}
-.cnts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cnts div{cursor:pointer;border:2px solid transparent;background:rgba(92,225,200,.13);border-radius:14px;padding:10px;text-align:center;font-size:15px}.cnts b{display:block;color:#f4d58d;font-size:26px}
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cnts div{user-select:none;-webkit-user-select:none;cursor:pointer;border:2px solid transparent;background:rgba(92,225,200,.13);border-radius:14px;padding:10px;text-align:center;font-size:15px}.cnts b{display:block;color:#f4d58d;font-size:26px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}th{color:#9bb5b6;font-weight:600}
 .m{color:#ff9a9a;min-height:24px;text-align:center}small{color:#9bb5b6}
 .cnts div.on{border-color:#f4d58d}.hint{color:#9bb5b6;font-size:13px;text-align:center;margin:0 0 8px}#ttl{color:#5ce1c8;margin:14px 0 4px;font-weight:700}
 </style></head><body><div class="w"><h1>🎁 المشاركون</h1>
 <div id="lock"><input id="pw" type="password" placeholder="كلمة السر" autocomplete="off"><div class="m" id="m"></div><button id="go">دخول</button></div>
-<div id="app" style="display:none"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="line-height:1.9;font-size:15px"></p><button id="rf">تحديث</button><small id="st"></small><div id="ttl"></div><div style="overflow-x:auto"><table id="tb"></table></div></div>
+<div id="app" style="display:none"><div class="cnts" id="cn"></div><p class="hint">اضغط على أي رقم لتشوف أسماءهم</p><p id="sm" style="display:none"></p><button id="rf">تحديث</button><small id="st"></small><div id="ttl"></div><div style="overflow-x:auto"><table id="tb"></table></div></div>
 </div>
 <script>
-const B={"s": "A7fbAJmgNaI0dwpwSJabUg==", "c": "m1Zf8ooEuXU33JvEO1ucS6xpe7JyoBAX5OUunlYn5ix6x5e7eBOHrh0mH0TsnI2gnExOIpfrZvWQCxOSzQQ=", "t": "PbW+IXJWU3PnvQnBgWfeeyIVEux51fyRRGIXiRsFaRw="},$=s=>document.querySelector(s),te=new TextEncoder();
+const B={"s": "KQsvtyH604p01aauAzX5zw==", "c": "2HKr0j/m5rfDg17b3DAXVMzbPOuxEm5bYlyqMStA05qOrtFsGhW1bxxRTZyF6lTVphfTfQubQ3xRLIAVTtM=", "t": "gBUGdpexvuCV40DWHH7JU/8xhBrDPEkiNjOlaKw9yFk="},$=s=>document.querySelector(s),te=new TextEncoder();
 const u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let CF=null;
@@ -46,7 +46,7 @@ function draw(){
   $('#ttl').textContent=FILT<1?'كل المسجّلين ('+toAr(LL.length)+')':LBL[FILT-1]+' ('+toAr(show.length)+')';
   const tb=$('#tb');tb.innerHTML='<tr><th>الاسم</th><th>المرحلة</th><th>الوقت</th></tr>';
   show.forEach(p=>{const r=tb.insertRow();[p.n,stTxt(p),new Date(p.t*1000).toLocaleString('ar-EG',{weekday:'short',hour:'2-digit',minute:'2-digit'})].forEach(v=>{r.insertCell().textContent=v})})}
-$('#cn').addEventListener('click',e=>{const d=e.target.closest('div[data-r]');if(!d)return;FILT=+d.dataset.r;draw()});
+$('#cn').addEventListener('click',e=>{const d=e.target.closest('div[data-r]');if(!d)return;FILT=+d.dataset.r;draw();$('#ttl').scrollIntoView({behavior:'smooth',block:'start'})});
 function hist(){try{return JSON.parse(localStorage.getItem('gl'+(CF?CF.topic:''))||'{}')}catch(e){return {}}}
 async function refresh(){
   $('#st').textContent='جاري التحديث...';let log=hist(),ok=true;
