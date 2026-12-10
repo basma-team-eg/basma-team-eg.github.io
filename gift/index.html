@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🎁 هديتك بانتظارك</title>
+<title>Basma Team 🎁</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Basma Team 🎁">
+<meta property="og:description" content="هديتك بانتظارك… اكتشفها الآن">
+<meta property="og:image" content="https://basma-team-eg.github.io/gift/preview.jpg">
+<meta property="og:url" content="https://basma-team-eg.github.io/gift/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#081a22;--card:#0f2a33;--ink:#f4f7f6;--muted:#9bb5b6;--mint:#5ce1c8;--gold:#f4d58d}
@@ -99,7 +105,6 @@ const $=s=>document.querySelector(s);
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)};
 let NAME='',ASK=Math.min(C.ask,C.questions.length),done=new Set(),order=[],ptr=0,right=0,sent=0,lock=false;
-document.title=C.title.replace(/^[^؀-ۿa-zA-Z0-9]+/,'')||'هديتك';
 $('#t1').textContent=C.title;$('#t2').textContent=C.sub;$('#stepTxt').textContent='أرسل البوستر إلى '+toAr(C.friends)+' من أصدقائك عبر واتساب، وبعدها تُفتح هديتك.';
 if(C.poster)$('#pos').src=C.poster;else $('#pos').style.display='none';
 
